@@ -9,7 +9,7 @@ Frontend motion design skill for generating production-ready motion UI and landi
 - 先做动效系统设计，再生成代码
 - 把风格词翻译为可执行的动效参数与实现策略
 - 优先选择轻量可维护方案（DOM/CSS/JS），按需升级到 GSAP 或 WebGL
-- 在落地页场景中，强制用户先选择实现流派（1-4）再开始实现
+- 在落地页场景中，优先检查流派选择（快速路径），否则强制用户先选择实现流派（1-4）再开始实现
 
 ## English Overview
 
@@ -18,7 +18,7 @@ Frontend motion design skill for generating production-ready motion UI and landi
 - designing the motion system before writing code
 - translating style language into concrete implementation decisions
 - starting from the lightest viable stack and escalating only when needed
-- enforcing numbered stream selection (1-4) for landing page implementations
+- checking for stream selection (Fast Path) or enforcing numbered selection (1-4) for landing page implementations
 
 ## Quick Start (30s) / 快速开始（30秒接入）
 
@@ -45,10 +45,11 @@ For landing-page requests, this skill prioritizes four implementation schools an
 1. **Framer-style DOM Motion Stream** (`motion/react`)
 2. **Scroll Storytelling Stream** (`GSAP + ScrollTrigger + Lenis`)
 3. **Hybrid DOM + Canvas 3D Stream** (`@react-three/fiber` / Three.js)
-4. **SPA Route Transition Stream** (React + router-level transitions)
+4. **Router-level Transition Stream** (TanStack Router / React Router)
 
 > Mandatory rule / 强制规则：
-> When the request is a landing page, the skill must ask the user to choose `1-4` before implementation.
+> When the request is a landing page, the skill must check for a clear stream selection (Fast Path). If already specified (e.g., "stream 1"), proceed directly. Otherwise, you MUST ask the user to choose `1-4` before implementation.
+> 当请求为落地页时，技能必须检查是否有明确的流派选择（快速路径）。如果已指定（例如“流派 1”），则直接继续。否则，在实现之前必须要求用户选择 `1-4`。
 
 ## 4-Stream Selection Diagram / 4种流派选择图
 
@@ -58,11 +59,11 @@ flowchart TD
     B -- "Smooth & Springy (DOM)" --> C[1. Framer-style Stream]
     B -- "Cinematic Scroll" --> D[2. Scroll Storytelling Stream]
     B -- "Immersive 3D" --> E[3. Hybrid 3D Canvas Stream]
-    B -- "App-like Transitions" --> F[4. SPA Route Stream]
+    B -- "Router-level Transitions" --> F[4. Router-level Stream]
     C --> G[motion/react]
     D --> H[GSAP + Lenis]
     E --> I[Three.js / R3F]
-    F --> J[React Router + AnimatePresence]
+    F --> J[TanStack Router / React Router]
 ```
 
 ## Directory Structure

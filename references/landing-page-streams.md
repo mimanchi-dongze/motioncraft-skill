@@ -35,13 +35,13 @@ Integrates 3D elements into the web page, often using a background or interactiv
   - Canvas as a background or fixed element behind DOM content.
 - **Feel**: Immersive, high-end, and interactive.
 
-## 4. SPA Route Transition Stream
-Focuses on the seamless transition between different pages or sections of a Single Page Application.
+## 4. Router-level Transition Stream
+Focuses on seamless transitions between different pages or sections using modern routing libraries.
 
-- **Best for**: Multi-page marketing sites, web apps with a strong brand identity.
-- **Core Stack**: `React` + `motion/react` + `React Router` (or similar).
+- **Best for**: Multi-page marketing sites, web apps with a strong brand identity using TanStack Router or React Router.
+- **Core Stack**: `React` + `motion/react` + `TanStack Router` / `React Router`.
 - **Key Patterns**:
+  - Router-level transition hooks and components.
   - Keyed routes within `AnimatePresence`.
-  - Page-level slide/fade transitions.
   - Shared layout components that persist across transitions.
 - **Feel**: Fluid, app-like, and cohesive.

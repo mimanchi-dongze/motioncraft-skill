@@ -12,7 +12,7 @@ Do not jump straight to code. Infer the experience goal, break the motion into p
 ## Operating Rules
 
 - Treat words like `premium`, `smooth`, `apple style`, `high-end`, `tech`, `silky`, and `with texture` as motion-direction signals, not just visual adjectives.
-- If the user is vague, make explicit working assumptions instead of stopping. State the assumptions in `# Assumptions` and continue. **EXCEPTION**: For landing-page requests, do NOT assume a stream; you MUST ask the user to choose from the four prioritized streams (1-4) before implementation.
+- If the user is vague, make explicit working assumptions instead of stopping. State the assumptions in `# Assumptions` and continue. **EXCEPTION**: For landing-page requests, you MUST proceed with the explicitly provided stream (number or name) or ask the user to choose from the four prioritized streams (1-4) before implementation. Do NOT assume a stream.
 - Use a safe default ladder when intent is unclear: prioritize usability and clarity over flourish, choose the lightest motion category that satisfies the trigger, and keep amplitude and duration restrained unless the user asks for something theatrical.
 - Prefer production-leaning code over conceptual snippets. Output a full component or a full runnable block whenever possible.
 - Prefer `transform` and `opacity`. Avoid layout-heavy animation unless the effect truly depends on layout.
@@ -50,15 +50,23 @@ Follow this workflow in order:
 
 2. Landing Page Stream Selection (Mandatory for Landing Pages)
    - If the request is for a landing page, prioritize the four streams defined in [references/landing-page-streams.md](references/landing-page-streams.md).
-   - You MUST present these options to the user and wait for a numbered selection (1-4) before proceeding to code generation.
+   - **Fast Path**: If the prompt already contains a clear stream selection (e.g., "stream 1", "流派 2", or explicit stream name), proceed directly with that stream.
+   - Otherwise, you MUST present these options to the user and wait for a numbered selection (1-4) before proceeding to code generation.
    - Use the following prompt block to ask the user:
      ```markdown
      请从以下四种落地页动效流派中选择一种（输入数字 1-4）：
      1. Framer 风格 DOM 动效流 (motion/react) - 适用于 SaaS、产品展示，追求丝滑 UI 交互。
      2. 滚动叙事流 (GSAP + ScrollTrigger + Lenis) - 适用于品牌故事、沉浸式滚动体验。
      3. 混合 DOM + Canvas 3D 流 (React Three Fiber) - 适用于高科技、创意设计，集成 3D 元素。
-     4. SPA 路由过渡流 (React + AnimatePresence) - 适用于多页面营销站，追求无缝页面切换。
+     4. 路由级过渡流 (TanStack Router / React Router) - 适用于多页面营销站，追求无缝页面切换。
      ```
+
+   - **Reference Loading Map**: Once a stream is selected, read the corresponding reference files:
+     - **Stream 1**: `tech-stack-mapping.md`, `font-library.md`
+     - **Stream 2**: `scroll-storytelling-effects.md`, `scroll-strategy-tiering.md`, `tech-stack-mapping.md`
+     - **Stream 3**: `visual-reveal-effects.md`, `advanced-visual-effects.md`, `device-tiering.md`, `performance-guardrails.md`
+     - **Stream 4**: `layout-transition-effects.md`, `transition-patterns.md`, `tech-stack-mapping.md`
+     - *Note: All streams must still honor accessibility, performance, and QA references.*
 
 3. Restore the real experience goal
    - Translate style language into motion behavior.
