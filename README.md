@@ -20,6 +20,15 @@ Frontend motion design skill for generating production-ready motion UI and landi
 - starting from the lightest viable stack and escalating only when needed
 - enforcing numbered stream selection (1-4) for landing page implementations
 
+## Quick Start (30s) / 快速开始（30秒接入）
+
+1. **Trigger / 触发**: Mention "landing page" and "motion" in your prompt.
+2. **Select / 选择**: Choose a stream (1-4) when the skill asks.
+3. **Result / 结果**: Receive optimized code following the selected school.
+
+**Example Prompt / 示例提示词:**
+> "Build a premium landing page for a SaaS product using stream 1."
+
 ## Key Capabilities / 核心能力
 
 - Motion decomposition workflow (trigger, states, timing, feel)
@@ -40,6 +49,21 @@ For landing-page requests, this skill prioritizes four implementation schools an
 
 > Mandatory rule / 强制规则：
 > When the request is a landing page, the skill must ask the user to choose `1-4` before implementation.
+
+## 4-Stream Selection Diagram / 4种流派选择图
+
+```mermaid
+flowchart TD
+    A[Start: Landing Page Request] --> B{Which Motion Style?}
+    B -- "Smooth & Springy (DOM)" --> C[1. Framer-style Stream]
+    B -- "Cinematic Scroll" --> D[2. Scroll Storytelling Stream]
+    B -- "Immersive 3D" --> E[3. Hybrid 3D Canvas Stream]
+    B -- "App-like Transitions" --> F[4. SPA Route Stream]
+    C --> G[motion/react]
+    D --> H[GSAP + Lenis]
+    E --> I[Three.js / R3F]
+    F --> J[React Router + AnimatePresence]
+```
 
 ## Directory Structure
 
